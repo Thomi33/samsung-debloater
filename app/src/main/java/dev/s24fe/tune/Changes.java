@@ -20,11 +20,11 @@ final class Changes {
         {"com.samsung.android.bixby.ondevice.esmx", "Bixby sin conexión (español MX)"},
         {"com.samsung.android.bixby.ondevice.esus", "Bixby sin conexión (español US)"},
         {"com.samsung.android.visionintelligence", "análisis de imágenes de Bixby"},
-        {"com.samsung.android.dqagent", "diagnóstico de calidad"},
-        {"com.sec.android.diagmonagent", "envío de diagnósticos"},
+        {"com.samsung.android.dqagent", "Telemetría: diagnóstico de calidad"},
+        {"com.sec.android.diagmonagent", "Telemetría: envío de diagnósticos"},
         {"com.samsung.android.da.daagent", "NO desactivar si usás Mensajería dual"},
-        {"com.samsung.android.rubin.app", "servicio de personalización"},
-        {"com.samsung.android.knox.analytics.uploader", "telemetría de Knox"},
+        {"com.samsung.android.rubin.app", "Telemetría: perfil de uso para personalización"},
+        {"com.samsung.android.knox.analytics.uploader", "Telemetría: análisis de Knox"},
         {"com.samsung.android.voc", "Samsung Members"},
         {"com.samsung.android.aremoji", "AR Emoji"},
         {"com.samsung.android.app.camera.sticker.facearavatar.preload", "stickers AR de cámara"},
@@ -40,6 +40,11 @@ final class Changes {
         {"com.samsung.android.mdx", "NO desactivar si usás Enlace a Windows"},
         {"com.samsung.gpuwatchapp", "GPUWatch (herramienta de desarrollo)"},
         {"com.samsung.accessory.budsunitemgr", "NO desactivar si usás Galaxy Buds"},
+        {"com.sec.imslogger", "Telemetría: registro de la telefonía IMS"},
+        {"com.samsung.slsi.telephony.silentlogging", "Telemetría: registro silencioso del módem"},
+        {"com.samsung.android.networkdiagnostic", "Telemetría: diagnóstico de red"},
+        {"com.samsung.android.app.omcagent", "instalador de apps de la operadora"},
+        {"com.sec.spp.push", "NO desactivar si querés notificaciones de apps Samsung"},
     };
 
     /** {clave de "settings global", valor nuevo, descripción} */

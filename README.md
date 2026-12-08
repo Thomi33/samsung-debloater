@@ -70,8 +70,9 @@ pasos de arriba.
 
 La lista de paquetes y lo que se pierde con cada uno está en
 [`Changes.java`](app/src/main/java/dev/s24fe/tune/Changes.java). Antes de aplicar,
-la app muestra la lista: **ningún paquete viene marcado**, marcá solo los que quieras
-desactivar. Desactivar conserva la app y sus datos. Si el sistema no deja
+la app muestra la lista: **de los paquetes, solo los de telemetría vienen marcados**.
+El resto lo elegís vos. Desactivar telemetría es sobre todo una mejora de
+privacidad: no esperes notarlo en el rendimiento. Desactivar conserva la app y sus datos. Si el sistema no deja
 desactivar alguno, la app lo muestra con ✗ y no cambia nada.
 
 ## Restaurar

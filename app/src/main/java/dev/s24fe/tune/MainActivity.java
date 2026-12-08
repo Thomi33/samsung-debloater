@@ -189,8 +189,9 @@ public class MainActivity extends Activity {
         boolean[] checked = new boolean[changes.size()];
         for (int i = 0; i < labels.length; i++) {
             labels[i] = changes.get(i).label();
-            // Desactivar paquetes es siempre una decisión explícita
-            checked[i] = !changes.get(i).apply().startsWith("pm ");
+            // De los paquetes, solo la telemetría viene marcada; el resto se elige a mano
+            checked[i] = !changes.get(i).apply().startsWith("pm ")
+                    || changes.get(i).label().contains("\nTelemetría");
         }
         new AlertDialog.Builder(this)
                 .setTitle("Revisá antes de aplicar")
