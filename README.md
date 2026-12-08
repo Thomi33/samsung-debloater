@@ -16,21 +16,48 @@ Desactivar paquetes o escribir ajustes del sistema requiere
 permisos de `shell`, que Android no otorga a una app común. Shizuku ejecuta esos
 comandos con la depuración inalámbrica del propio teléfono. No requiere root.
 
-## Preparación (una sola vez)
+## Descargas
 
-1. Instalá Shizuku desde su sitio oficial o Play Store.
-2. Activá las opciones de desarrollador: Ajustes → Acerca del teléfono →
-   Información de software → tocá 7 veces «Número de compilación».
-3. En Opciones de desarrollador, activá **Depuración inalámbrica**.
-4. En Shizuku, elegí «Iniciar mediante depuración inalámbrica» → **Emparejar** y
-   seguí las instrucciones.
+- **[Shizuku 13.6.0 (APK oficial)](https://github.com/RikkaApps/Shizuku/releases/download/v13.6.0/shizuku-v13.6.0.r1086.2650830c-release.apk)**
+  · [versiones más nuevas](https://github.com/RikkaApps/Shizuku/releases/latest)
+- **[Samsung Debloater](https://github.com/Thomi33/samsung-debloater/releases/latest)**
 
-## En cada reinicio
+Si Samsung bloquea la instalación del APK, revisá Ajustes → Seguridad y
+privacidad → **Bloqueador automático**. Si lo desactivás para instalar, volvé a
+activarlo después.
 
-1. Conectate a una red wifi.
-2. Verificá que la Depuración inalámbrica siga activada.
-3. Abrí Shizuku y tocá **Iniciar**.
-4. Abrí Samsung Debloater. La primera vez, autorizá el permiso de Shizuku.
+## Activar ADB por red (depuración inalámbrica)
+
+No hace falta computadora. Necesitás estar conectado a una red wifi.
+
+**Una sola vez:**
+
+1. Activá las opciones de desarrollador: Ajustes → Acerca del teléfono →
+   Información de software → tocá 7 veces **Número de compilación**.
+2. Abrí Shizuku y, en «Iniciar mediante depuración inalámbrica», tocá
+   **Emparejar**. Permitile las notificaciones.
+3. Andá a Ajustes → Opciones de desarrollador → **Depuración inalámbrica**:
+   activala y tocá sobre el texto para entrar.
+4. Tocá **Vincular dispositivo con código de vinculación** y dejá ese cuadro
+   abierto. El «dispositivo» es el propio Shizuku.
+5. Bajá el panel de notificaciones y escribí el código en la notificación de Shizuku.
+6. Volvé a Shizuku y tocá **Iniciar**.
+
+**Para volver a usar la app (por ejemplo, después de reiniciar):**
+
+1. Conectate a wifi y activá la Depuración inalámbrica.
+2. Abrí Shizuku y tocá **Iniciar**.
+3. Abrí Samsung Debloater. La primera vez, autorizá el permiso de Shizuku.
+
+## Antes de jugar: desactivá ADB
+
+Cuando termines de aplicar los cambios, y **antes de jugar**, desactivá la
+**Depuración inalámbrica** (y la depuración por USB, si la tenés activada) en
+Opciones de desarrollador.
+
+**Las optimizaciones persisten:** no dependen de que ADB ni Shizuku sigan activos.
+Al desactivarlo, Shizuku puede detenerse; para volver a usar la app, repetí los
+pasos de arriba.
 
 ## Qué cambia
 
