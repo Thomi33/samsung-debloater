@@ -98,9 +98,14 @@ teléfono antes.
   un cambio concreto; la temperatura y jugar mientras se carga influyen mucho.
 - No modifica GOS, los límites térmicos, el driver de GPU ni archivos del juego.
 
-Probada en el S24 FE con Android 17. En un Galaxy A15 (SM-A155F, Android 14) del
-Samsung Remote Test Lab solo se probaron comandos por `adb`, porque el laboratorio
-desinstala Shizuku. Usala bajo tu responsabilidad.
+## Equipos probados
+
+| Equipo | Resultado |
+|---|---|
+| Galaxy S24 FE (SM-S721B), Android 17 | Aplicar y **Restaurar todo** verificados |
+| Galaxy A15 4G (SM-A155F) | Una usuaria la instaló y aplicó cambios, y reportó que el teléfono anduvo bien al jugar. Restaurar con la app no está verificado en este modelo |
+
+Usala bajo tu responsabilidad.
 
 ## Compilar
 
