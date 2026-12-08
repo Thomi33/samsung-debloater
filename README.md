@@ -10,6 +10,12 @@ serie de ajustes probados en un Galaxy S24 FE (SM-S721B, One UI, Android 16 y 17
 > Los cambios ya aplicados se conservan al reiniciar; Shizuku solo hace falta para
 > aplicar o restaurar.
 
+## Capturas
+
+| Elegís qué desactivar | Ves el resultado |
+|---|---|
+| <img src="docs/lista.png" width="300" alt="Lista de apps con icono, nombre, descripción y casilla para marcar"> | <img src="docs/resultado.png" width="300" alt="Pantalla principal con los botones Aplicar cambios y Restaurar todo y el resultado de cada cambio"> |
+
 ## Por qué Shizuku
 
 Desactivar paquetes o escribir ajustes del sistema requiere
