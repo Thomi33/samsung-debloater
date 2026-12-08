@@ -70,7 +70,7 @@ pasos de arriba.
 
 La lista de paquetes y lo que se pierde con cada uno está en
 [`Changes.java`](app/src/main/java/dev/s24fe/tune/Changes.java). Antes de aplicar,
-la app muestra la lista: **de los paquetes, solo los de telemetría vienen marcados**.
+la app muestra cada elemento con su icono, nombre y descripción: **de los paquetes, solo los de telemetría vienen marcados**.
 El resto lo elegís vos, incluidas apps como Facebook, las de Meta o Netflix si
 están instaladas. Desactivar telemetría es sobre todo una mejora de
 privacidad: no esperes notarlo en el rendimiento. Desactivar conserva la app y sus datos. Si el sistema no deja

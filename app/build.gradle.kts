@@ -8,8 +8,8 @@ android {
         applicationId = "dev.s24fe.tune"
         minSdk = 30 // la depuración inalámbrica existe desde Android 11
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.2.0"
+        versionCode = 11
+        versionName = "0.3.0"
     }
     buildFeatures { aidl = true }
     compileOptions {

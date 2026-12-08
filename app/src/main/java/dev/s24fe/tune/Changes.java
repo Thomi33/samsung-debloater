@@ -4,65 +4,73 @@ package dev.s24fe.tune;
 final class Changes {
     static final String GAME = "com.epicgames.fortnite";
 
-    /** {paquete, qué se pierde al desactivarlo} */
+    /** {paquete, nombre, descripción}. Las que empiezan con "Telemetría" vienen marcadas. */
     static final String[][] PACKAGES = {
-        // Apps: preguntar siempre, nunca vienen marcadas
-        {"com.facebook.katana", "App: Facebook"},
-        {"com.facebook.stella", "App: Meta AI (para gafas Ray-Ban Meta)"},
-        {"com.oculus.twilight", "App: Meta Horizon (para visores de realidad virtual)"},
-        {"com.linkedin.android", "App: LinkedIn"},
-        {"com.netflix.mediaclient", "App: Netflix"},
-        {"com.microsoft.skydrive", "App: OneDrive (también deja de respaldar fotos)"},
-        {"com.microsoft.office.officehubrow", "App: Microsoft 365"},
-        {"com.google.android.videos", "App: Google TV"},
-        {"com.facebook.appmanager", "gestor de Facebook preinstalado"},
-        {"com.facebook.services", "servicios de Facebook"},
-        {"com.facebook.system", "instalador de Facebook"},
-        {"com.facebook.aura", "recomendaciones de apps de Meta"},
-        {"android.autoinstalls.config.samsung", "instalación automática de apps"},
-        {"com.samsung.android.kidsinstaller", "Samsung Kids"},
-        {"com.samsung.android.bixby.agent", "Bixby"},
-        {"com.samsung.android.bixby.wakeup", "activar Bixby por voz"},
-        {"com.samsung.android.bixbyvision.framework", "Bixby Vision"},
-        {"com.samsung.android.bixby.ondevice.arae", "Bixby sin conexión (árabe)"},
-        {"com.samsung.android.bixby.ondevice.enus", "Bixby sin conexión (inglés)"},
-        {"com.samsung.android.bixby.ondevice.esmx", "Bixby sin conexión (español MX)"},
-        {"com.samsung.android.bixby.ondevice.esus", "Bixby sin conexión (español US)"},
-        {"com.samsung.android.visionintelligence", "análisis de imágenes de Bixby"},
-        {"com.samsung.android.dqagent", "Telemetría: diagnóstico de calidad"},
-        {"com.sec.android.diagmonagent", "Telemetría: envío de diagnósticos"},
-        {"com.samsung.android.da.daagent", "NO desactivar si usás Mensajería dual"},
-        {"com.samsung.android.rubin.app", "Telemetría: perfil de uso para personalización"},
-        {"com.samsung.android.knox.analytics.uploader", "Telemetría: análisis de Knox"},
-        {"com.samsung.android.voc", "Samsung Members"},
-        {"com.samsung.android.aremoji", "AR Emoji"},
-        {"com.samsung.android.app.camera.sticker.facearavatar.preload", "stickers AR de cámara"},
-        {"com.samsung.android.widget.pictureframe", "widget marco de fotos"},
-        {"com.samsung.android.app.watchmanagerstub", "NO desactivar si usás Galaxy Watch"},
-        {"com.samsung.android.smartswitchassistant", "asistente de Smart Switch"},
-        {"com.sec.android.easyMover.Agent", "agente de Smart Switch"},
-        {"com.microsoft.appmanager", "NO desactivar si usás Enlace a Windows"},
-        {"com.google.android.apps.tachyon", "Google Meet"},
-        {"com.samsung.android.mdx.kit", "NO desactivar si usás Enlace a Windows"},
-        {"com.samsung.android.beaconmanager", "detección de dispositivos cercanos"},
-        {"com.samsung.android.smartsuggestions", "sugerencias y widgets inteligentes"},
-        {"com.samsung.android.mdx", "NO desactivar si usás Enlace a Windows"},
-        {"com.samsung.gpuwatchapp", "GPUWatch (herramienta de desarrollo)"},
-        {"com.samsung.accessory.budsunitemgr", "NO desactivar si usás Galaxy Buds"},
-        {"com.sec.imslogger", "Telemetría: registro de la telefonía IMS"},
-        {"com.samsung.slsi.telephony.silentlogging", "Telemetría: registro silencioso del módem"},
-        {"com.samsung.android.networkdiagnostic", "Telemetría: diagnóstico de red"},
-        {"com.samsung.android.app.omcagent", "instalador de apps de la operadora"},
-        {"com.sec.spp.push", "NO desactivar si querés notificaciones de apps Samsung"},
+        {"com.facebook.katana", "Facebook", "Red social."},
+        {"com.facebook.stella", "Meta AI", "Para las gafas Ray-Ban Meta. Sin las gafas, casi no se usa."},
+        {"com.oculus.twilight", "Meta Horizon", "Para visores de realidad virtual Meta Quest."},
+        {"com.linkedin.android", "LinkedIn", "Red social de trabajo."},
+        {"com.netflix.mediaclient", "Netflix", "Películas y series."},
+        {"com.microsoft.skydrive", "OneDrive", "Nube de Microsoft. Si respalda tus fotos, dejará de hacerlo."},
+        {"com.microsoft.office.officehubrow", "Microsoft 365", "Word, Excel y PowerPoint."},
+        {"com.google.android.videos", "Google TV", "Alquiler y compra de películas."},
+        {"com.facebook.appmanager", "Gestor de Facebook", "Actualiza las apps de Facebook por su cuenta."},
+        {"com.facebook.services", "Servicios de Facebook", "Componente preinstalado para las apps de Facebook."},
+        {"com.facebook.system", "Instalador de Facebook", "Instala las apps de Facebook."},
+        {"com.facebook.aura", "Recomendaciones de Meta", "Sugiere apps para instalar."},
+        {"android.autoinstalls.config.samsung", "Instalación automática", "Lista de apps que se instalan solas al configurar el teléfono."},
+        {"com.samsung.android.kidsinstaller", "Samsung Kids", "Modo para niños."},
+        {"com.samsung.android.bixby.agent", "Bixby", "Asistente de voz de Samsung."},
+        {"com.samsung.android.bixby.wakeup", "Activar Bixby por voz", "Escucha la frase para llamar a Bixby."},
+        {"com.samsung.android.bixbyvision.framework", "Bixby Vision", "Reconoce cosas con la cámara."},
+        {"com.samsung.android.bixby.ondevice.arae", "Bixby en árabe", "Idioma para usar Bixby sin conexión."},
+        {"com.samsung.android.bixby.ondevice.enus", "Bixby en inglés", "Idioma para usar Bixby sin conexión."},
+        {"com.samsung.android.bixby.ondevice.esmx", "Bixby en español (México)", "Idioma para usar Bixby sin conexión."},
+        {"com.samsung.android.bixby.ondevice.esus", "Bixby en español (EE. UU.)", "Idioma para usar Bixby sin conexión."},
+        {"com.samsung.android.visionintelligence", "Análisis de imágenes", "Lo usa Bixby Vision."},
+        {"com.samsung.android.dqagent", "Diagnóstico de calidad", "Telemetría de Samsung."},
+        {"com.sec.android.diagmonagent", "Envío de diagnósticos", "Telemetría: manda informes de uso y errores a Samsung."},
+        {"com.samsung.android.da.daagent", "Mensajería dual", "Permite usar dos cuentas de una misma app. Si la usás, dejala activa."},
+        {"com.samsung.android.rubin.app", "Servicio de personalización", "Telemetría: arma un perfil según cómo usás el teléfono."},
+        {"com.samsung.android.knox.analytics.uploader", "Análisis de Knox", "Telemetría: envía datos de uso de Knox."},
+        {"com.samsung.android.voc", "Samsung Members", "Soporte, novedades y comunidad de Samsung."},
+        {"com.samsung.android.aremoji", "AR Emoji", "Crea un avatar animado con tu cara."},
+        {"com.samsung.android.app.camera.sticker.facearavatar.preload", "Stickers de cámara", "Stickers animados para la cámara."},
+        {"com.samsung.android.widget.pictureframe", "Marco de fotos", "Widget para mostrar fotos en el inicio."},
+        {"com.samsung.android.app.watchmanagerstub", "Galaxy Watch", "Conexión con relojes Samsung. Si tenés uno, dejala activa."},
+        {"com.samsung.android.smartswitchassistant", "Asistente de Smart Switch", "Ayuda a pasar datos a un teléfono nuevo."},
+        {"com.sec.android.easyMover.Agent", "Agente de Smart Switch", "Ayuda a pasar datos a un teléfono nuevo."},
+        {"com.microsoft.appmanager", "Enlace a Windows", "Conecta el teléfono con la PC. Si lo usás, dejalo activo."},
+        {"com.google.android.apps.tachyon", "Google Meet", "Videollamadas."},
+        {"com.samsung.android.mdx.kit", "Complemento de Enlace a Windows", "Si usás Enlace a Windows, dejalo activo."},
+        {"com.samsung.android.beaconmanager", "Dispositivos cercanos", "Detecta dispositivos que están cerca."},
+        {"com.samsung.android.smartsuggestions", "Sugerencias inteligentes", "Widget que sugiere apps y acciones."},
+        {"com.samsung.android.mdx", "Servicio de Enlace a Windows", "Si usás Enlace a Windows, dejalo activo."},
+        {"com.samsung.gpuwatchapp", "GPUWatch", "Herramienta para desarrolladores de juegos."},
+        {"com.samsung.accessory.budsunitemgr", "Galaxy Buds", "Conexión con auriculares Samsung. Si tenés unos, dejala activa."},
+        {"com.sec.imslogger", "Registro de llamadas por datos", "Telemetría: guarda registros técnicos de la telefonía."},
+        {"com.samsung.slsi.telephony.silentlogging", "Registro del módem", "Telemetría: guarda registros técnicos de la señal."},
+        {"com.samsung.android.networkdiagnostic", "Diagnóstico de red", "Telemetría sobre la conexión."},
+        {"com.samsung.android.app.omcagent", "Apps de la operadora", "Instala apps elegidas por tu operadora."},
+        {"com.sec.spp.push", "Samsung Push", "Notificaciones de las apps de Samsung. Sin esto pueden no llegar."},
     };
 
-    /** {clave de "settings global", valor nuevo, descripción} */
+    /** {clave de "settings global", valor nuevo, nombre, descripción} */
     static final String[][] SETTINGS = {
-        {"window_animation_scale", "0.5", "Animaciones de ventana a 0.5x"},
-        {"transition_animation_scale", "0.5", "Transiciones a 0.5x"},
-        {"animator_duration_scale", "0.5", "Animador a 0.5x"},
-        {"wifi_scan_always_enabled", "0", "Sin búsqueda de wifi con wifi apagado (ubicación menos precisa)"},
+        {"window_animation_scale", "0.5", "Ventanas más rápidas", "Acorta la animación al abrir ventanas."},
+        {"transition_animation_scale", "0.5", "Transiciones más rápidas", "Acorta el paso de una pantalla a otra."},
+        {"animator_duration_scale", "0.5", "Efectos más rápidos", "Acorta las animaciones dentro de las apps."},
+        {"wifi_scan_always_enabled", "0", "No buscar wifi si está apagado", "La ubicación puede ser menos precisa."},
     };
+
+    /** Nombre legible de lo que toca un comando, para no mostrar identificadores. */
+    static String nameOf(String cmd) {
+        for (String[] p : PACKAGES) if (cmd.endsWith(" " + p[0])) return p[1];
+        for (String[] s : SETTINGS) if ((cmd + " ").contains(" " + s[0] + " ")) return s[2];
+        if (cmd.startsWith("cmd game ")) return "Fortnite: modo rendimiento";
+        if (cmd.startsWith("cmd deviceidle ")) return "Fortnite: sin ahorro de batería";
+        return cmd;
+    }
 
     static String undoSetting(String key, String previous) {
         if (previous.equals("null")) return "settings delete global " + key;
@@ -88,6 +96,9 @@ final class Changes {
             throw new AssertionError("aceptó un valor no numérico");
         } catch (IllegalArgumentException expected) {
         }
+        assert nameOf("pm enable --user 0 com.netflix.mediaclient").equals("Netflix");
+        assert nameOf("settings delete global animator_duration_scale").equals("Efectos más rápidos");
+        assert nameOf("settings put global window_animation_scale 1.0").equals("Ventanas más rápidas");
         System.out.println("OK");
     }
 }

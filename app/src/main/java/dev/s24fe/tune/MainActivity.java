@@ -6,11 +6,17 @@ import android.content.ComponentName;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -23,7 +29,7 @@ import java.util.Map;
 import rikka.shizuku.Shizuku;
 
 public class MainActivity extends Activity {
-    private record Change(String label, String apply, String undo) {}
+    private record Change(Drawable icon, String description, String apply, String undo) {}
 
     private TextView status, log;
     private Button apply, restore;
@@ -59,10 +65,12 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setFitsSystemWindows(true);
         status = new TextView(this);
+        status.setPadding(dp(24), dp(8), dp(24), dp(16));
         apply = button("Aplicar cambios…", v -> background(this::plan));
         restore = button("Restaurar todo", v -> background(this::restoreAll));
         log = new TextView(this);
         log.setTextIsSelectable(true);
+        log.setPadding(dp(24), dp(16), dp(24), dp(16));
         ScrollView scroll = new ScrollView(this);
         scroll.addView(log);
         root.addView(status);
@@ -104,7 +112,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private Button button(String text, android.view.View.OnClickListener onClick) {
+    private Button button(String text, View.OnClickListener onClick) {
         Button b = new Button(this);
         b.setText(text);
         b.setOnClickListener(onClick);
@@ -156,19 +164,19 @@ public class MainActivity extends Activity {
         for (String[] s : Changes.SETTINGS) {
             String now = sh("settings get global " + s[0]);
             if (!now.equals(s[1])) {
-                changes.add(new Change(s[2], "settings put global " + s[0] + " " + s[1],
+                changes.add(new Change(icon("com.android.settings"), s[3], "settings put global " + s[0] + " " + s[1],
                         Changes.undoSetting(s[0], now)));
             }
         }
         if (installed.contains("package:" + Changes.GAME)) {
             String mode = Changes.currentGameMode(sh("cmd game list-modes " + Changes.GAME));
             if (mode != null && !mode.equals("performance")) {
-                changes.add(new Change("Fortnite: modo de juego rendimiento",
+                changes.add(new Change(icon(Changes.GAME), "Prioriza el rendimiento. Puede calentar más.",
                         "cmd game mode performance " + Changes.GAME,
                         "cmd game mode " + mode + " " + Changes.GAME));
             }
             if (!sh("cmd deviceidle whitelist").contains("," + Changes.GAME + ",")) {
-                changes.add(new Change("Fortnite: sin ahorro de batería",
+                changes.add(new Change(icon(Changes.GAME), "El sistema no lo limita para ahorrar batería.",
                         "cmd deviceidle whitelist +" + Changes.GAME,
                         "cmd deviceidle whitelist -" + Changes.GAME));
             }
@@ -177,33 +185,91 @@ public class MainActivity extends Activity {
         List<String> enabled = Arrays.asList(sh("pm list packages -e --user 0").split("\\s+"));
         for (String[] p : Changes.PACKAGES) {
             if (enabled.contains("package:" + p[0])) {
-                changes.add(new Change(p[1] + "\n" + p[0], "pm disable-user --user 0 " + p[0],
+                changes.add(new Change(icon(p[0]), p[2], "pm disable-user --user 0 " + p[0],
                         "pm enable --user 0 " + p[0]));
             }
         }
         runOnUiThread(() -> choose(changes));
     }
 
-    private void choose(List<Change> changes) {
-        CharSequence[] labels = new CharSequence[changes.size()];
-        boolean[] checked = new boolean[changes.size()];
-        for (int i = 0; i < labels.length; i++) {
-            labels[i] = changes.get(i).label();
-            // De los paquetes, solo la telemetría viene marcada; el resto se elige a mano
-            checked[i] = !changes.get(i).apply().startsWith("pm ")
-                    || changes.get(i).label().startsWith("Telemetría");
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private Drawable icon(String pkg) {
+        try {
+            return getPackageManager().getApplicationIcon(pkg);
+        } catch (PackageManager.NameNotFoundException e) {
+            return getPackageManager().getDefaultActivityIcon();
         }
+    }
+
+    /** Fila con icono, nombre, descripción y casilla. Tocar cualquier parte la marca. */
+    private View row(Change c, CheckBox box) {
+        ImageView image = new ImageView(this);
+        image.setImageDrawable(c.icon());
+
+        TextView name = new TextView(this);
+        name.setText(Changes.nameOf(c.apply()));
+        name.setTextAppearance(android.R.style.TextAppearance_DeviceDefault_Medium);
+        TextView description = new TextView(this);
+        description.setText(c.description());
+        description.setTextAppearance(android.R.style.TextAppearance_DeviceDefault_Small);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        texts.setPadding(dp(16), 0, dp(8), 0);
+        texts.addView(name);
+        texts.addView(description);
+
+        box.setContentDescription(name.getText());
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(24), dp(10), dp(16), dp(10));
+        row.addView(image, dp(40), dp(40));
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(box);
+        row.setOnClickListener(v -> box.toggle());
+        return row;
+    }
+
+    private void choose(List<Change> changes) {
+        if (changes.isEmpty()) {
+            print("No queda nada por cambiar.");
+            return;
+        }
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        List<CheckBox> boxes = new ArrayList<>();
+        for (Change c : changes) {
+            CheckBox box = new CheckBox(this);
+            // De los paquetes, solo la telemetría viene marcada; el resto se elige a mano
+            box.setChecked(!c.apply().startsWith("pm ") || c.description().startsWith("Telemetría"));
+            boxes.add(box);
+            list.addView(row(c, box));
+        }
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(list);
         new AlertDialog.Builder(this)
-                .setTitle("Revisá antes de aplicar")
-                .setMultiChoiceItems(labels, checked, (d, i, on) -> checked[i] = on)
+                .setTitle("¿Qué querés desactivar o ajustar?")
+                .setView(scroll)
                 .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Aplicar", (d, w) -> background(() -> {
-                    for (int i = 0; i < checked.length; i++) {
-                        if (checked[i]) applyOne(changes.get(i));
+                .setPositiveButton("Aplicar", (d, w) -> {
+                    List<Change> chosen = new ArrayList<>();
+                    for (int i = 0; i < boxes.size(); i++) {
+                        if (boxes.get(i).isChecked()) chosen.add(changes.get(i));
                     }
-                    print("Listo.");
-                }))
+                    background(() -> {
+                        for (Change c : chosen) applyOne(c);
+                        print("Listo.");
+                    });
+                })
                 .show();
+    }
+
+    private static String failure(String cmd, Exception e) {
+        String message = String.valueOf(e.getMessage());
+        return "✗ " + Changes.nameOf(cmd) + ": no se pudo. "
+                + message.substring(message.indexOf(" → ") + 1);
     }
 
     private void applyOne(Change c) throws RemoteException {
@@ -212,10 +278,10 @@ public class MainActivity extends Activity {
         if (first) undo.edit().putString(c.apply(), c.undo()).commit();
         try {
             sh(c.apply());
-            print("✓ " + c.apply());
+            print("✓ " + Changes.nameOf(c.apply()));
         } catch (IllegalStateException e) {
             if (first) undo.edit().remove(c.apply()).commit();
-            print("✗ " + e.getMessage());
+            print(failure(c.apply(), e));
         }
     }
 
@@ -225,9 +291,9 @@ public class MainActivity extends Activity {
             try {
                 sh(cmd);
                 undo.edit().remove(e.getKey()).commit();
-                print("✓ " + cmd);
+                print("✓ " + Changes.nameOf(cmd) + ": restaurado");
             } catch (IllegalStateException ex) {
-                print("✗ " + ex.getMessage());
+                print(failure(cmd, ex));
             }
         }
         print("Restauración terminada.");
