@@ -177,7 +177,7 @@ public class MainActivity extends Activity {
         List<String> enabled = Arrays.asList(sh("pm list packages -e --user 0").split("\\s+"));
         for (String[] p : Changes.PACKAGES) {
             if (enabled.contains("package:" + p[0])) {
-                changes.add(new Change(p[0] + "\n" + p[1], "pm disable-user --user 0 " + p[0],
+                changes.add(new Change(p[1] + "\n" + p[0], "pm disable-user --user 0 " + p[0],
                         "pm enable --user 0 " + p[0]));
             }
         }
@@ -191,7 +191,7 @@ public class MainActivity extends Activity {
             labels[i] = changes.get(i).label();
             // De los paquetes, solo la telemetría viene marcada; el resto se elige a mano
             checked[i] = !changes.get(i).apply().startsWith("pm ")
-                    || changes.get(i).label().contains("\nTelemetría");
+                    || changes.get(i).label().startsWith("Telemetría");
         }
         new AlertDialog.Builder(this)
                 .setTitle("Revisá antes de aplicar")

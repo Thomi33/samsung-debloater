@@ -66,12 +66,13 @@ pasos de arriba.
 | Animaciones a 0.5x | Ninguno conocido |
 | `wifi_scan_always_enabled` a 0 | Ubicación menos precisa con el wifi apagado |
 | Fortnite: modo rendimiento y sin ahorro de batería | Puede gastar más batería y calentar más |
-| Desactivar paquetes preinstalados (`pm disable-user --user 0`) | Se pierde la función de cada uno |
+| Desactivar apps y paquetes preinstalados (`pm disable-user --user 0`) | Se pierde la función de cada uno |
 
 La lista de paquetes y lo que se pierde con cada uno está en
 [`Changes.java`](app/src/main/java/dev/s24fe/tune/Changes.java). Antes de aplicar,
 la app muestra la lista: **de los paquetes, solo los de telemetría vienen marcados**.
-El resto lo elegís vos. Desactivar telemetría es sobre todo una mejora de
+El resto lo elegís vos, incluidas apps como Facebook, las de Meta o Netflix si
+están instaladas. Desactivar telemetría es sobre todo una mejora de
 privacidad: no esperes notarlo en el rendimiento. Desactivar conserva la app y sus datos. Si el sistema no deja
 desactivar alguno, la app lo muestra con ✗ y no cambia nada.
 

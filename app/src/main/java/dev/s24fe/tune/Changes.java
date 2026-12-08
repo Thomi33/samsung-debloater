@@ -6,6 +6,15 @@ final class Changes {
 
     /** {paquete, qué se pierde al desactivarlo} */
     static final String[][] PACKAGES = {
+        // Apps: preguntar siempre, nunca vienen marcadas
+        {"com.facebook.katana", "App: Facebook"},
+        {"com.facebook.stella", "App: Meta AI (para gafas Ray-Ban Meta)"},
+        {"com.oculus.twilight", "App: Meta Horizon (para visores de realidad virtual)"},
+        {"com.linkedin.android", "App: LinkedIn"},
+        {"com.netflix.mediaclient", "App: Netflix"},
+        {"com.microsoft.skydrive", "App: OneDrive (también deja de respaldar fotos)"},
+        {"com.microsoft.office.officehubrow", "App: Microsoft 365"},
+        {"com.google.android.videos", "App: Google TV"},
         {"com.facebook.appmanager", "gestor de Facebook preinstalado"},
         {"com.facebook.services", "servicios de Facebook"},
         {"com.facebook.system", "instalador de Facebook"},
